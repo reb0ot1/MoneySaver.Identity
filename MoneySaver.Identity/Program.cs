@@ -1,3 +1,4 @@
+using Npgsql;
 using MoneySaver.Identity.Data;
 using MoneySaver.System.Infrastructure;
 using MoneySaver.System.Services;
@@ -64,7 +65,8 @@ builder.Services.AddOpenTelemetry()
         tracing
         .AddAspNetCoreInstrumentation()
         .AddHttpClientInstrumentation()
-        .AddSqlClientInstrumentation();
+        .AddSqlClientInstrumentation()
+        .AddNpgsql();
 
         tracing.AddOtlpExporter();
     });

@@ -4,7 +4,9 @@ WORKDIR /app
 # Copy everything
 COPY . ./
 # Restore as distinct layers
-RUN dotnet restore "MoneySaver.Identity/MoneySaver.Identity.csproj" --configfile "./nuget.config"
+RUN --mount=type=secret,id=nuget_config,target=/root/.nuget/NuGet/NuGet.Config \
+    --mount=type=secret,id=gh_token,env=GH_PACKAGES_TOKEN \
+    dotnet restore "MoneySaver.Identity/MoneySaver.Identity.csproj"
 # Build and publish a release
 RUN dotnet publish "MoneySaver.Identity/MoneySaver.Identity.csproj" -c Release -o out
 
