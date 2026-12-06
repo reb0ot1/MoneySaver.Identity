@@ -32,7 +32,7 @@
 - `MoneySaver.Identity\Data\IdentityDbContext.cs`
   - EF Core identity database context.
 - `MoneySaver.Identity\Data\IdentityDataSeeder.cs`
-  - Seeds the admin role and a default admin user on first startup.
+  - Ensures the administrator role exists and supports opt-in initial administrator provisioning through secure configuration; see `MoneySaver.Identity\README.md`.
 - `MoneySaver.Identity\Infrastructure\ServiceCollectionExtensions.cs`
   - Configures ASP.NET Core Identity password rules and EF-backed user storage.
 
@@ -59,7 +59,7 @@
   - token generation/validation
   - downstream Data API configuration creation
 - Preserve the current registration/login contract unless the task explicitly changes the public API.
-- Be careful with startup and seeding changes; the app currently creates an initial admin role and user when no roles exist.
+- Be careful with startup and seeding changes; administrator bootstrap is opt-in and existing credentials are not automatically rotated.
 - Reuse existing `MoneySaver.System.Services.Result` patterns instead of introducing new response wrappers.
 
 ## Useful commands
